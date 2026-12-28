@@ -165,7 +165,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-image: url("assets/img/profile.jpeg");
+  /* background-image lama dihapus audit 2026-12-28: path relatif dari assets/css/ menunjuk assets/css/assets/img/profile.jpeg (404) dan foto di belakang teks About mengganggu keterbacaan */
   background-size: cover;
   background-position: center;
 }
