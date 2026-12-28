@@ -1,2 +1,57 @@
 # deploy_finalproject_hactiv8
-Firmansyah Mukti Wijaya - Curriculum Vitae
+
+Firmansyah Mukti Wijaya - Curriculum Vitae: situs CV statis (HTML/CSS/JavaScript
+tanpa build) yang dibuat sebagai final project Hacktiv8 pada 2023.
+
+## Status
+
+Arsip final project 2023; isi CV membeku di tahun itu (pengalaman, pendidikan,
+portofolio, dan 31 sertifikasi). Belum terbukti masih menjadi CV yang berlaku
+atau sudah digantikan situs lain — perbarui bagian ini bila statusnya berubah.
+Cara deploy/target hosting tidak tercatat di repo (tidak ada config
+Netlify/Vercel/GitHub Pages/Docker dan homepage GitHub kosong saat audit
+2026-12-28).
+
+## Menjalankan lokal
+
+Tidak ada build dan tidak ada `package.json`. Buka `index.html` langsung, atau
+sajikan folder ini dengan static server apa pun, misalnya:
+
+```bash
+python3 -m http.server 8000
+# lalu buka http://localhost:8000
+```
+
+Perintah di atas pola umum static server, belum diuji ulang pada putaran audit
+2026-12-28 (audit statis).
+
+## Struktur
+
+- `index.html` — satu-satunya halaman (1.350 baris saat audit): banner, about,
+  experience, education, portfolio, achievements, form kontak.
+- `assets/css/styles.css` — seluruh gaya (908 baris).
+- `assets/js/scripts.js` — smooth scroll, read-more, efek typing, unduh resume,
+  form kontak (mailto, tanpa backend).
+- `assets/img/` — foto profil, logo sekolah (`school/`), gambar portofolio
+  (`portofolio/`, ejaan folder memang begitu), logo sertifikasi (`cert/`).
+- `assets/resume/Resume-Firmansyah-Mukti-Wijaya.pdf` — resume yang diunduh
+  pengunjung; hanya PDF biner, sumbernya tidak ada di repo.
+
+## Dependensi eksternal (CDN)
+
+- Font Awesome 6.4.2 (cdnjs) — ikon.
+- SweetAlert2 11 (jsDelivr) — dialog unduh resume dan form kontak.
+
+Keduanya dimuat dari CDN tanpa SRI; lihat issue audit soal pin versi/SRI.
+
+## Privasi
+
+Halaman ini mempublikasikan email, nomor telepon, alamat, foto, dan PDF resume
+pemiliknya. Itu tampaknya disengaja untuk CV publik; jangan tambahkan data
+pribadi lain (atau data pihak ketiga) tanpa keputusan pemilik.
+
+## Lisensi
+
+All rights reserved — lihat `LICENSE`. Isi CV, foto, dan resume adalah konten
+pribadi, bukan karya untuk dipakai ulang; logo/nama pihak ketiga tetap milik
+pemegang haknya masing-masing.
