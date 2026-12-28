@@ -1,6 +1,16 @@
 steps:
-  - name: smoke
+  - name: smoke-situs-statis
     image: alpine:3.20
     commands:
-      - echo "local CI smoke ok"
-      - ls -la
+      - test -f index.html
+      - test -f assets/css/styles.css
+      - test -f assets/js/scripts.js
+      - test -f assets/resume/Resume-Firmansyah-Mukti-Wijaya.pdf
+      - test -f README.md
+      - test -f LICENSE
+      - test -f AGENTS.md
+      # regresi audit 2026-12-28: file JS tidak boleh dimuat sebagai stylesheet
+      - '! grep -E "rel=.stylesheet.[^>]*\.js" index.html'
+      # form kontak tidak boleh mengaku terkirim tanpa pengiriman nyata
+      - '! grep -q "Pesan Terkirim" assets/js/scripts.js'
+      - echo "smoke situs statis ok (cek file wajib + regresi, bukan render/test browser)"
