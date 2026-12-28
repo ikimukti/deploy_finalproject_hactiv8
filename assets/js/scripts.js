@@ -71,7 +71,7 @@ function typeText() {
     if (isTyping) {
         currentPhrase = phrases[currentPhraseIndex];
         const textToType = currentPhrase.substring(0, charIndex + 1);
-        typingText.innerHTML = textToType;
+        typingText.textContent = textToType;
         charIndex++;
         if (charIndex <= currentPhrase.length) {
             setTimeout(typeText, typingSpeed);
@@ -87,7 +87,7 @@ function typeText() {
 
 function eraseText() {
     const textToErase = currentPhrase.substring(0, charIndex);
-    typingText.innerHTML = textToErase;
+    typingText.textContent = textToErase;
     charIndex--;
     if (charIndex >= 0) {
         setTimeout(eraseText, typingSpeed / 2); // Kecepatan penghapusan setengah dari kecepatan mengetik
@@ -106,6 +106,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const downloadButton = document.getElementById("download-button");
 
   downloadButton.addEventListener("click", function (event) {
+    if (typeof Swal === "undefined") {
+      return; // CDN gagal: biarkan tautan PDF asli bekerja
+    }
     event.preventDefault(); // Menghentikan tindakan bawaan dari tautan
 
     Swal.fire({
@@ -140,17 +143,23 @@ document.addEventListener("DOMContentLoaded", function () {
   const form = document.querySelector("form");
 
   form.addEventListener("submit", function (event) {
-    event.preventDefault(); // Menghentikan pengiriman formulir secara default
+    event.preventDefault();
 
-    // Simulasikan pengiriman formulir (Anda bisa menambahkan logika pengiriman ke server di sini jika diperlukan)
-    // Untuk contoh ini, kami hanya menampilkan SweetAlert setelah submit
-    Swal.fire({
-      title: "Pesan Terkirim",
-      text: "Terima kasih! Pesan Anda telah terkirim.",
-      icon: "success",
-    });
+    // Situs statis tanpa backend: pesan diteruskan lewat aplikasi email
+    // pengunjung (mailto), bukan diklaim terkirim ke server.
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const subject = encodeURIComponent("Pesan dari situs CV - " + name);
+    const body = encodeURIComponent(message + "\n\n-- " + name + " (" + email + ")");
+    window.location.href = "mailto:mukti@ikimukti.com?subject=" + subject + "&body=" + body;
 
-    // Bersihkan isian formulir setelah pengiriman (opsional)
-    form.reset();
+    if (typeof Swal !== "undefined") {
+      Swal.fire({
+        title: "Membuka aplikasi email",
+        text: "Pesan Anda belum terkirim; silakan kirim dari aplikasi email yang terbuka.",
+        icon: "info",
+      });
+    }
   });
 });
