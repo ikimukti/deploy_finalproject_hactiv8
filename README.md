@@ -39,12 +39,13 @@ Perintah di atas pola umum static server, belum diuji ulang pada putaran audit
 
 ## Dependensi eksternal (CDN)
 
-- Font Awesome 6.7.2 (cdnjs, LTS) — ikon.
+- Font Awesome 7.3.1 (cdnjs) — ikon.
 - SweetAlert2 11.27.1 (jsDelivr) — dialog unduh resume dan form kontak.
 
 Keduanya dipin versi persis dan dimuat dengan SRI (`integrity` +
-`crossorigin`) sejak audit dependensi 2026-12-31. Naik Font Awesome ke
-7.x masih menunggu keputusan pemilik (cek visual ikon).
+`crossorigin`) sejak audit dependensi 2026-12-31. Font Awesome naik ke
+7.3.1 atas keputusan pemilik 2026-12-31; semua kelas ikon yang dipakai
+halaman terverifikasi ada di CSS 7.3.1.
 
 ## Privasi
 
