@@ -39,10 +39,12 @@ Perintah di atas pola umum static server, belum diuji ulang pada putaran audit
 
 ## Dependensi eksternal (CDN)
 
-- Font Awesome 6.4.2 (cdnjs) — ikon.
-- SweetAlert2 11 (jsDelivr) — dialog unduh resume dan form kontak.
+- Font Awesome 6.7.2 (cdnjs, LTS) — ikon.
+- SweetAlert2 11.27.1 (jsDelivr) — dialog unduh resume dan form kontak.
 
-Keduanya dimuat dari CDN tanpa SRI; lihat issue audit soal pin versi/SRI.
+Keduanya dipin versi persis dan dimuat dengan SRI (`integrity` +
+`crossorigin`) sejak audit dependensi 2026-12-31. Naik Font Awesome ke
+7.x masih menunggu keputusan pemilik (cek visual ikon).
 
 ## Privasi
 
