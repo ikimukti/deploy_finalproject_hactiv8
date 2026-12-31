@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function() {
       if (targetElement) {
         window.scrollTo({
           top: targetElement.offsetTop - 50, // Sesuaikan dengan offset yang diinginkan
-          behavior: "smooth" // Gunakan efek scroll yang halus
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
         });
       }
     });
@@ -30,22 +30,25 @@ const readMoreButtons = document.querySelectorAll('.read-more-button');
 
 // Loop melalui setiap tombol dan tambahkan event listener
 readMoreButtons.forEach((button) => {
+  button.setAttribute('aria-expanded', 'false');
   button.addEventListener('click', () => {
     const experienceDetails = button.parentElement;
     const icon = button.querySelector('i'); // Ambil elemen ikon di dalam tombol
 
     experienceDetails.classList.toggle('expanded'); // Toggle kelas 'expanded'
+    const expanded = experienceDetails.classList.contains('expanded');
+    button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
 
-    // Ubah ikon tombol berdasarkan kondisi
-    if (experienceDetails.classList.contains('expanded')) {
-      icon.classList.remove('fa-chevron-down');
-      icon.classList.add('fa-chevron-up');
-      button.textContent = 'Read Less';
-    } else {
-      icon.classList.remove('fa-chevron-up');
-      icon.classList.add('fa-chevron-down');
-      button.textContent = 'Read More';
+    // Ubah ikon + label tanpa menghapus elemen ikon dari DOM
+    if (icon) {
+      icon.classList.toggle('fa-chevron-up', expanded);
+      icon.classList.toggle('fa-chevron-down', !expanded);
     }
+    button.childNodes.forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+        node.textContent = expanded ? ' Read Less' : ' Read More';
+      }
+    });
   });
 });
 
@@ -99,8 +102,13 @@ function eraseText() {
     }
 }
 
-// Mulai efek mengetik
-typeText();
+// Mulai efek mengetik (hormati prefers-reduced-motion: teks statis)
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  typingText.textContent = phrases[0];
+  if (typingCursor) typingCursor.style.display = "none";
+} else {
+  typeText();
+}
 
 document.addEventListener("DOMContentLoaded", function () {
   const downloadButton = document.getElementById("download-button");

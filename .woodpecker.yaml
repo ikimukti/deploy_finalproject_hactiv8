@@ -13,4 +13,9 @@ steps:
       - '! grep -E "rel=.stylesheet.[^>]*\.js" index.html'
       # form kontak tidak boleh mengaku terkirim tanpa pengiriman nyata
       - '! grep -q "Pesan Terkirim" assets/js/scripts.js'
+      # aset lokal yang dirujuk index.html harus ada
+      - |
+        for f in $(grep -o 'assets/[^" ]*' index.html | sort -u); do
+          test -f "$f" || { echo "aset hilang: $f"; exit 1; }
+        done
       - echo "smoke situs statis ok (cek file wajib + regresi, bukan render/test browser)"

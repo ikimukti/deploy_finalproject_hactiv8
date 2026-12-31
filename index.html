@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="assets/css/styles.css">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
 
 </head>
 
@@ -44,7 +44,7 @@
                         <img src="assets/img/profile.jpeg" alt="profile" class="img-fluid" id="profile-image">
                         <h1>Firmansyah Mukti Wijaya</h1>
                         <h2>
-                            <span id="typing-text"></span><span id="typing-cursor">|</span>
+                            <span id="typing-text"></span><span id="typing-cursor">|</span><noscript>Tools Manager in SMKN 1 Kediri</noscript>
                         </h2>
                     </div>
                 </div>
@@ -52,22 +52,22 @@
                 <div class="social-media">
                     <ul>
                         <li><a href="https://www.facebook.com/firmansyah.muktiwijaya" aria-label="Facebook"><i
-                                    class="fa fa-facebook social-icon"></i></a>
+                                    class="fab fa-facebook social-icon" aria-hidden="true"></i></a>
                         </li>
                         <li><a href="https://www.instagram.com/firmansyahmuktiwijaya/" aria-label="Instagram"><i
-                                    class="fa fa-instagram social-icon"></i></a>
+                                    class="fab fa-instagram social-icon" aria-hidden="true"></i></a>
                         </li>
                         <li><a href="https://www.linkedin.com/in/firmansyah-mukti-wijaya-9b0b0b1a0/" aria-label="LinkedIn"><i
-                                    class="fa fa-linkedin social-icon"></i></a></li>
+                                    class="fab fa-linkedin social-icon" aria-hidden="true"></i></a></li>
                         <!-- Tambahkan kelas "social-icon" ke semua ikon sosial media -->
                         <li><a href="https://github.com/ikimukti" aria-label="GitHub"><i class="fa fa-github social-icon" aria-hidden="true"></i></a></li>
-                        <li><a href="https://twitter.com/firmansyahmw" aria-label="Twitter"><i class="fa fa-twitter social-icon"></i></a>
+                        <li><a href="https://twitter.com/firmansyahmw" aria-label="Twitter"><i class="fab fa-twitter social-icon" aria-hidden="true"></i></a>
                         </li>
                         <li><a href="https://www.youtube.com/channel/UC4QX2YQZ0X3yX2Z3Z3Z3Z3Q" aria-label="YouTube"><i
-                                    class="fa fa-youtube social-icon"></i></a></li>
+                                    class="fab fa-youtube social-icon" aria-hidden="true"></i></a></li>
                         <li><a href="https://www.kaggle.com/firmansyahmuktiwijaya" aria-label="Kaggle"><i
-                                    class="fa fa-kaggle social-icon"></i></a></li>
-                        <li><a href="https://ikimukti.com" aria-label="Situs ikimukti.com"><i class="fa fa-globe social-icon"></i></a></li>
+                                    class="fab fa-kaggle social-icon" aria-hidden="true"></i></a></li>
+                        <li><a href="https://ikimukti.com" aria-label="Situs ikimukti.com"><i class="fab fa-globe social-icon" aria-hidden="true"></i></a></li>
                     </ul>
                 </div>
                 <!-- column contact -->
@@ -1289,14 +1289,14 @@
     </div>
     <div class="container">
         <!-- section email me -->
-        <section class="email-me">
+        <section class="email-me" id="email-me">
             <div class="row">
                 <div class="email-me-content">
                     <h3><i class="fas fa-envelope"></i> Email Me</h3>
                     <p>Jika Anda memiliki pertanyaan atau ingin berhubungan dengan saya, silakan gunakan formulir kontak
                         di
                         bawah ini:</p>
-                    <form action="#" method="post">
+                    <form action="mailto:mukti@ikimukti.com" method="post" enctype="text/plain">
                         <div class="form-group">
                             <label for="name">Nama:</label>
                             <input type="text" id="name" name="name" autocomplete="name" required>
@@ -1315,7 +1315,7 @@
             </div>
         </section>
     </div>
-    <footer class="site-footer" id="email-me">
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">

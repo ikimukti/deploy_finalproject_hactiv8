@@ -27,7 +27,7 @@ Perintah di atas pola umum static server, belum diuji ulang pada putaran audit
 
 ## Struktur
 
-- `index.html` — satu-satunya halaman (1.350 baris saat audit): banner, about,
+- `index.html` — satu-satunya halaman (1.341 baris saat audit 2026-12-31): banner, about,
   experience, education, portfolio, achievements, form kontak.
 - `assets/css/styles.css` — seluruh gaya (908 baris).
 - `assets/js/scripts.js` — smooth scroll, read-more, efek typing, unduh resume,

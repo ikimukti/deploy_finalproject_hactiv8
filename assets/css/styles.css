@@ -906,3 +906,18 @@ button[type="submit"]:hover {
 .site-footer .footer-social i {
   vertical-align: middle;
 }
+
+/* Audit Pak Dhe 2026-12-31: fokus, anchor di bawah menu fixed, gerak, cetak */
+:focus-visible { outline: 3px solid #0056b3; outline-offset: 2px; }
+section[id], .container[id] { scroll-margin-top: 70px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+@media print {
+  header, .top-menu, .email-me, footer, .read-more-button, .about-buttons { display: none !important; }
+  .experience-details { max-height: none !important; overflow: visible !important; }
+  body { background: #fff; color: #000; }
+  section { padding: 12px 0; }
+  a { color: #000; text-decoration: none; }
+}
