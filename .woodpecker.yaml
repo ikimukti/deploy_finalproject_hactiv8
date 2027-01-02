@@ -22,4 +22,10 @@ steps:
         for f in $(grep -o 'assets/[^" ]*' index.html | sort -u); do
           test -f "$f" || { echo "aset hilang: $f"; exit 1; }
         done
+      # regresi gelombang 3: tautan mati, ikon brand FA, landmark, Read More
+      - '! grep -q "href=\"#\"" index.html'
+      - '! grep -E "class=\"fa fa-(facebook|instagram|linkedin|github|twitter|youtube|kaggle)" index.html'
+      - grep -q "<main" index.html
+      - grep -q "aria-controls" assets/js/scripts.js
+      - '! grep -q "button.textContent" assets/js/scripts.js'
       - echo "smoke situs statis ok (cek file wajib + regresi, bukan render/test browser)"

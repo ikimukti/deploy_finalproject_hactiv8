@@ -26,11 +26,17 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 // Ambil semua tombol "Read More"
+document.documentElement.classList.add('js');
 const readMoreButtons = document.querySelectorAll('.read-more-button');
 
 // Loop melalui setiap tombol dan tambahkan event listener
-readMoreButtons.forEach((button) => {
+readMoreButtons.forEach((button, index) => {
   button.setAttribute('aria-expanded', 'false');
+  const desc = button.parentElement.querySelector('.experience-desc');
+  if (desc) {
+    if (!desc.id) desc.id = 'experience-desc-' + (index + 1);
+    button.setAttribute('aria-controls', desc.id);
+  }
   button.addEventListener('click', () => {
     const experienceDetails = button.parentElement;
     const icon = button.querySelector('i'); // Ambil elemen ikon di dalam tombol
